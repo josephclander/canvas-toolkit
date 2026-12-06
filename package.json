@@ -1,0 +1,38 @@
+{
+  "name": "canvas-toolkit",
+  "version": "0.1.0",
+  "description": "Client-agnostic Canvas LMS tools that share one sign-in layer: course QA unit tests now, more tools to follow.",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "canvas-toolkit": "bin/toolkit.js"
+  },
+  "scripts": {
+    "toolkit": "node bin/toolkit.js",
+    "init": "node bin/toolkit.js init",
+    "doctor": "node bin/toolkit.js doctor",
+    "qa-unit": "node bin/toolkit.js qa-unit",
+    "course": "node bin/toolkit.js qa-unit",
+    "auth:api": "node bin/toolkit.js auth:api",
+    "auth:browser": "node bin/toolkit.js auth:browser",
+    "mock": "node mock/canvas-mock.js",
+    "test": "node --test \"test/*.test.js\"",
+    "test:parity": "node test/parity/run-parity.js"
+  },
+  "keywords": [
+    "canvas",
+    "canvas-lms",
+    "qa",
+    "playwright",
+    "course-configuration"
+  ],
+  "author": "Joseph Lander",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "dependencies": {
+    "jest": "^30.2.0",
+    "playwright": "^1.65.0"
+  }
+}

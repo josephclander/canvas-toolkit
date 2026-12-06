@@ -1,0 +1,18 @@
+node_modules/
+coverage/
+.env
+.env.*
+*.token.json
+.auth/
+runs/
+# Never let a workspace end up in the repo
+canvas-toolkit-local/
+local/
+course-packs/
+!workspace.example/course-packs/
+dist/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

@@ -1,0 +1,71 @@
+{
+  "_about": "Made-up Canvas courses for the mock server. 101 matches example-course-1 exactly; 102 is deliberately wrong in several ways so failures can be compared too; 103 has a pack missing startDateRequired.",
+  "courses": {
+    "101": {
+      "details": {
+        "id": 101,
+        "name": "Example 1",
+        "course_code": "Example 1",
+        "restrict_enrollments_to_course_dates": false,
+        "time_zone": "Europe/London",
+        "start_at": null,
+        "end_at": null,
+        "blueprint": false
+      },
+      "settings": {
+        "image": "https://example.test/thumb-101.png",
+        "allow_student_discussion_topics": false,
+        "allow_student_forum_attachments": false,
+        "allow_student_discussion_editing": false,
+        "allow_student_anonymous_discussion_topics": false,
+        "lock_all_announcements": true,
+        "restrict_student_future_view": true,
+        "restrict_student_past_view": true
+      }
+    },
+    "102": {
+      "details": {
+        "id": 102,
+        "name": "Example Two (renamed)",
+        "course_code": "Example 2",
+        "restrict_enrollments_to_course_dates": true,
+        "time_zone": "America/New_York",
+        "start_at": "2027-01-04T09:00:00Z",
+        "end_at": null,
+        "blueprint": false
+      },
+      "settings": {
+        "image": null,
+        "allow_student_discussion_topics": true,
+        "allow_student_forum_attachments": false,
+        "allow_student_discussion_editing": false,
+        "allow_student_anonymous_discussion_topics": false,
+        "lock_all_announcements": true,
+        "restrict_student_future_view": false,
+        "restrict_student_past_view": true
+      }
+    },
+    "103": {
+      "details": {
+        "id": 103,
+        "name": "Example 3",
+        "course_code": "EX3",
+        "restrict_enrollments_to_course_dates": false,
+        "time_zone": "Europe/London",
+        "start_at": null,
+        "end_at": null,
+        "blueprint": true
+      },
+      "settings": {
+        "image": "https://example.test/thumb-103.png",
+        "allow_student_discussion_topics": true,
+        "allow_student_forum_attachments": true,
+        "allow_student_discussion_editing": true,
+        "allow_student_anonymous_discussion_topics": true,
+        "lock_all_announcements": false,
+        "restrict_student_future_view": true,
+        "restrict_student_past_view": false
+      }
+    }
+  }
+}

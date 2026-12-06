@@ -1,0 +1,19 @@
+{
+    "courseId": 102,
+    "expected": {
+        "details": {
+            "name": "Example 2",
+            "courseCode": "Example 2",
+            "restrictEnrollmentsToCourseDates": false,
+            "blueprint": false,
+            "timeZone": "Europe/London",
+            "startDateRequired": true,
+            "endDateRequired": true
+        },
+        "settings": {
+            "discussionsAllowed": false,
+            "restrictFutureView": true,
+            "restrictPastView": true
+        }
+    }
+}

@@ -1,0 +1,11 @@
+{
+  "browser": {
+    "channel": null,
+    "headless": true,
+    "slowMoMs": 0
+  },
+  "sso": {
+    "provider": "microsoft",
+    "mfa": "none"
+  }
+}
