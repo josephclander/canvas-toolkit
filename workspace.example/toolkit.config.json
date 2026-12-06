@@ -1,6 +1,6 @@
 {
   "browser": {
-    "channel": null,
+    "channel": "chrome",
     "headless": true,
     "slowMoMs": 0
   },

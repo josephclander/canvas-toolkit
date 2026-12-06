@@ -126,15 +126,21 @@ async function doctor() {
     fs.existsSync(browserStateFile()) ? ok("browser session saved") : warn("no browser session yet (only needed for UI tools): `npm run auth:browser`");
   }
 
+  const cfg = loadToolkitConfig();
+  const { launchBrowser, browserLabel } = await import("../core/browser/launch.js");
+  const which = browserLabel(cfg);
   try {
-    const cfg = loadToolkitConfig();
-    const { launchBrowser } = await import("../core/browser/launch.js");
     const browser = await launchBrowser(cfg, { headless: true });
-    ok(`browser launches (${cfg.browser?.channel || process.env.CHROME_PATH || "Playwright Chromium"})`);
+    ok(`browser launches: ${which}`);
     await browser.close();
   } catch (e) {
-    warn(`browser did not launch (only needed for UI tools): ${e.message.split("\n")[0]}`);
-    warn('  fix: set "browser": { "channel": "msedge" } or "chrome" in toolkit.config.json, or run `npx playwright install chromium`');
+    warn(`browser did not launch: ${which} (only needed for UI tools)`);
+    const ch = cfg.browser?.channel || "chrome";
+    if (process.env.CHROME_PATH) warn("  check that CHROME_PATH points at chrome.exe / msedge.exe");
+    else if (ch === "chrome") warn('  Google Chrome was not found. Install Chrome, or set "browser": { "channel": "msedge" } in toolkit.config.json to use Edge');
+    else if (ch === "msedge") warn("  Microsoft Edge was not found. Install Edge, or set the channel back to \"chrome\"");
+    else if (ch === "chromium") warn("  run `npx playwright install chromium`, or set the channel to \"chrome\" to use installed Chrome");
+    warn(`  detail: ${e.message.split("\n")[0]}`);
   }
 
   console.log(problems ? `\n${problems} problem(s) to fix.` : "\nAll required checks passed.");

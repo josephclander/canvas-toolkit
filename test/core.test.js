@@ -1,8 +1,7 @@
 // test/core.test.js — shared-core tests, all against the local mock.
 //   npm test
-// Browser tests need a Chromium: Playwright's own (`npx playwright install
-// chromium`), or CHROME_PATH / browser.channel pointing at an installed one.
-// They are skipped when no browser can start.
+// Browser tests use the installed Google Chrome (the default channel), or
+// CHROME_PATH. They are skipped when no browser can start.
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";

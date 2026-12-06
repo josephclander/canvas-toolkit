@@ -9,12 +9,12 @@ each of those.
 
 Pick one:
 
-- **Release zip with dependencies (recommended).** Each GitHub release has a
-  `canvas-toolkit-<version>-with-deps.zip` that already contains
-  `node_modules`. No `npm` download is needed at work. Download it from the
-  repo's Releases page.
-- **Source zip.** GitHub's green "Code" button, then "Download ZIP". Needs `npm ci`
-  at work, which needs access to the npm registry.
+- **Source zip (normal).** From the repo's Releases page, or the green
+  "Code" button, then "Download ZIP". Run `npm ci` at work to install the
+  libraries (about a minute).
+- **Release zip with dependencies (fallback).** Each release also has a
+  `canvas-toolkit-<version>-with-deps.zip` with `node_modules` included, for
+  when the npm registry is blocked.
 
 Downloading a zip without signing in only works if the repo is **public**.
 
@@ -48,14 +48,20 @@ have.
 
 ## 5. Browser for UI tools
 
-Playwright normally downloads its own Chromium, which is often blocked at work.
-Use the installed browser instead:
+The tools drive the **Google Chrome that is already installed**. Playwright
+never downloads a browser: `npm ci` installs only the Playwright library, so a
+blocked browser download does not matter. `npm run doctor` says which browser
+it will use and tells you if Chrome is missing.
+
+To use something else, set it in `toolkit.config.json`:
 
 ```json
 { "browser": { "channel": "msedge" } }
 ```
 
-(`"chrome"` for Google Chrome, or set `CHROME_PATH` to an executable). The API
+`"msedge"` is the installed Edge, and `"chromium"` is Playwright's own download
+(`npx playwright install chromium`, usually blocked at work). Setting the
+`CHROME_PATH` environment variable to an executable overrides both. The API
 tool `qa-unit` does not need a browser at all.
 
 ## 6. Sign-in, SSO and MFA
@@ -80,7 +86,50 @@ Node's `fetch` ignores the system proxy by default. If API calls fail with
 current Node 22 and 24 releases; `node --help` lists `--use-env-proxy` if yours
 has it). Ask IT for the proxy address. `npm ci` uses `npm config set proxy`.
 
-## 8. Windows specifics
+## 8. Testing a pull request at work
+
+Each change arrives as a pull request (PR) on GitHub. You can try it at work
+before it is merged, without git or a GitHub sign-in (the repo is public):
+
+1. On the PR page, click the branch name under the title (the
+   "from …" link). Then use **Code › Download ZIP**.
+2. Unzip it into **its own folder**, e.g. `C:\Users\<you>\toolkit-pr-12`.
+   Don't unzip over your normal copy.
+3. Install and check it. Your existing workspace is used, because it lives
+   outside the code folder.
+
+   PowerShell:
+
+   ```powershell
+   cd C:\Users\<you>\toolkit-pr-12\canvas-toolkit-<branch>
+   $env:PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1"   # optional safety; npm ci does not download a browser anyway
+   npm.cmd ci
+   npm.cmd run doctor
+   npm.cmd run qa-unit 12345
+   ```
+
+   Command Prompt:
+
+   ```bat
+   cd C:\Users\<you>\toolkit-pr-12\canvas-toolkit-<branch>
+   set PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
+   npm ci
+   npm run doctor
+   npm run qa-unit 12345
+   ```
+
+4. Report back what worked or failed, with the error text but no client data.
+   Delete the folder when you're done.
+
+If the PR adds new settings, `npm run doctor` or the tool tells you what to add
+to your workspace. `npm run init` adds missing example files without touching
+the ones you have.
+
+Releases also offer a `-with-deps` zip that already contains `node_modules`.
+It's around 16 MB per version. You only need it if `npm ci` stops working at
+work.
+
+## 9. Windows specifics
 
 - If PowerShell blocks `npm` ("running scripts is disabled"), use Command
   Prompt, or call `npm.cmd`.
@@ -88,7 +137,7 @@ has it). Ask IT for the proxy address. `npm ci` uses `npm config set proxy`.
   credentials. The default (`C:\Users\<you>\canvas-toolkit-local`) is outside
   them.
 
-## 9. Fixes made at work
+## 10. Fixes made at work
 
 Code changes made at work cannot flow back through git, and the next zip will
 replace them. To keep that manageable:
