@@ -1,8 +1,12 @@
-# Push a tag like v0.2.0 to publish a release with two zips:
+# Publishes a GitHub release for the version in package.json, with two zips:
 #   canvas-toolkit-<v>.zip            source only (needs `npm ci`)
 #   canvas-toolkit-<v>-with-deps.zip  includes node_modules (no npm needed at work)
+#
+# To release: bump "version" in package.json and CHANGELOG.md, push to main,
+# then GitHub > Actions > Release > "Run workflow". (Pushing a v* tag works too.)
 name: Release
 on:
+  workflow_dispatch:
   push:
     tags: ["v*"]
 permissions:
@@ -15,13 +19,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Check tag matches package.json
-        run: test "v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
+      - name: Work out version
+        run: |
+          V=$(node -p 'require("./package.json").version')
+          echo "V=$V" >> "$GITHUB_ENV"
+          if [ "$GITHUB_REF_TYPE" = "tag" ] && [ "$GITHUB_REF_NAME" != "v$V" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match package.json version $V"; exit 1
+          fi
       - run: npm ci
       - run: npm test
       - name: Build zips
         run: |
-          V=${GITHUB_REF_NAME#v}
           D=canvas-toolkit-$V
           mkdir -p dist/$D
           git archive HEAD | tar -x -C dist/$D
@@ -31,4 +39,6 @@ jobs:
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/*.zip --title "$GITHUB_REF_NAME" --notes "See CHANGELOG.md. Unzip next to your old copy; your workspace is not touched."
+        run: |
+          gh release create "v$V" dist/*.zip --target "$GITHUB_SHA" --title "v$V" \
+            --notes "See CHANGELOG.md. Unzip next to your old copy and run npm run doctor; your workspace folder is not touched."
