@@ -11,7 +11,7 @@ The code knows how Canvas works in general. Everything about **where** it runs
 | `qa-unit` | Checks a course's details and settings against a course pack (Canvas API) | ready, migrated from canvas-course-qa-unit |
 | `qa-settings` | UI checks of course settings with screenshots | planned |
 | `qa-uat-demo` | Signs in as test users and captures a UAT walkthrough | planned |
-| `atomic-upload` | Uploads QTI packages into Atomic Assessments | planned |
+| `atomic-upload` | Uploads QTI packages into Atomic Assessments and builds assessments from them | first version, tested on the mock only |
 | `build-program` | Builds a programme from a spec file (replaces Postman) | planned |
 
 ## Layout
@@ -40,6 +40,7 @@ npm run init            # creates ~/canvas-toolkit-local (your workspace)
 # edit ~/canvas-toolkit-local/.env and add course packs
 npm run doctor          # checks everything is in place
 npm run qa-unit 12345
+npm run atomic-upload -- jobs.csv --dry-run
 ```
 
 Set `CANVAS_TOOLKIT_HOME` to keep the workspace somewhere else.
@@ -79,7 +80,8 @@ npm run test:parity     # original canvas-course-qa-unit vs migrated qa-unit
 
 The mock accepts token `mock-pat-token`, OAuth2 client `mock-client` /
 `mock-secret`, and UI user `student` / `password`. Course fixtures are in
-`mock/fixtures.json`.
+`mock/fixtures.json`. Course pages also host a made-up Atomic Assessments
+stand-in (`mock/atomic-mock.html`) for `atomic-upload`.
 
 ### Parity with canvas-course-qa-unit
 

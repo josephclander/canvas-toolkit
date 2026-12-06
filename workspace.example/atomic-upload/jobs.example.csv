@@ -1,0 +1,5 @@
+# One row per QTI zip. Paths are relative to this file. Only course_id and qti_zip are required.
+course_id,qti_zip,assessment_title,settings_profile,activity_name
+101,qti/example-quiz-1.zip,Example Quiz 1,default,
+101,qti/example-quiz-2.zip,,default,
+102,qti/example-final.zip,Example Final,timed-exam,
