@@ -7,5 +7,44 @@
   "sso": {
     "provider": "microsoft",
     "mfa": "none"
+  },
+  "qaUatDemo": {
+    "loginPath": "/login",
+    "timeoutSeconds": 30,
+    "fullPage": false,
+    "users": [
+      {
+        "name": "Student",
+        "ticket": "TICKET-123",
+        "usernameEnv": "QA_STUDENT1_USERNAME",
+        "passwordEnv": "QA_STUDENT1_PASSWORD",
+        "expect": {
+          "loginId": "qa.student1@example.com",
+          "courseId": 12345,
+          "courseName": "Example Course",
+          "role": "student",
+          "view": {
+            "visibleText": [
+              "Welcome"
+            ],
+            "hiddenText": [
+              "Student View",
+              "Settings"
+            ],
+            "navItems": [
+              "Home",
+              "Modules",
+              "Grades"
+            ]
+          }
+        },
+        "pages": [
+          {
+            "label": "Modules",
+            "path": "/courses/12345/modules"
+          }
+        ]
+      }
+    ]
   }
 }
