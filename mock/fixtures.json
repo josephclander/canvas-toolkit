@@ -67,5 +67,41 @@
         "restrict_student_past_view": false
       }
     }
+  },
+  "users": {
+    "_about": "UI users for qa-uat-demo. All use the mock password. enrollments maps course id to Canvas role.",
+    "student": {
+      "id": 7,
+      "name": "Test Student",
+      "login_id": "student",
+      "enrollments": {
+        "101": "StudentEnrollment"
+      }
+    },
+    "teacher": {
+      "id": 8,
+      "name": "Test Teacher",
+      "login_id": "teacher",
+      "enrollments": {
+        "101": "TeacherEnrollment",
+        "102": "TeacherEnrollment"
+      }
+    }
+  },
+  "courseNav": {
+    "student": [
+      "Home",
+      "Modules",
+      "Assignments",
+      "Grades"
+    ],
+    "teacher": [
+      "Home",
+      "Modules",
+      "Assignments",
+      "Grades",
+      "People",
+      "Settings"
+    ]
   }
 }

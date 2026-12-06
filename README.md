@@ -10,7 +10,7 @@ The code knows how Canvas works in general. Everything about **where** it runs
 |---|---|---|
 | `qa-unit` | Checks a course's details and settings against a course pack (Canvas API) | ready, migrated from canvas-course-qa-unit |
 | `qa-settings` | UI checks of course settings with screenshots | planned |
-| `qa-uat-demo` | Signs in as test users and captures a UAT walkthrough | planned |
+| `qa-uat-demo` | Signs in as test users through SSO, checks course, role and view, saves screenshot evidence and a report | ready, from the qa-screenshot-app draft |
 | `atomic-upload` | Uploads QTI packages into Atomic Assessments | planned |
 | `build-program` | Builds a programme from a spec file (replaces Postman) | planned |
 
@@ -22,7 +22,7 @@ core/                   shared "course access" used by every tool
   workspace.js          finds the workspace, loads its .env and settings
   canvas-api/           API sign-in (token or OAuth2), REST client, endpoints
   browser/              browser launch, saved Canvas session, SSO sign-in, TOTP
-  evidence.js           numbered screenshots
+  evidence.js           numbered screenshots, optional evidence banner
   careful/              (planned) verify-every-step automation for fragile apps
 apps/<tool>/            one folder per tool; imports only from core/
 mock/                   fake Canvas (API, OAuth2, sign-in page) for offline work
@@ -40,6 +40,7 @@ npm run init            # creates ~/canvas-toolkit-local (your workspace)
 # edit ~/canvas-toolkit-local/.env and add course packs
 npm run doctor          # checks everything is in place
 npm run qa-unit 12345
+npm run qa-uat-demo     # test users listed in toolkit.config.json
 ```
 
 Set `CANVAS_TOOLKIT_HOME` to keep the workspace somewhere else.
@@ -78,7 +79,8 @@ npm run test:parity     # original canvas-course-qa-unit vs migrated qa-unit
 ```
 
 The mock accepts token `mock-pat-token`, OAuth2 client `mock-client` /
-`mock-secret`, and UI user `student` / `password`. Course fixtures are in
+`mock-secret`, and UI users `student` and `teacher` with password `password`,
+either on `/login/canvas` or through a mock SSO page at `/login`. Course fixtures are in
 `mock/fixtures.json`.
 
 ### Parity with canvas-course-qa-unit

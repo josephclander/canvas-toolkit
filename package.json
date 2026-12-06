@@ -13,6 +13,7 @@
     "doctor": "node bin/toolkit.js doctor",
     "qa-unit": "node bin/toolkit.js qa-unit",
     "course": "node bin/toolkit.js qa-unit",
+    "qa-uat-demo": "node bin/toolkit.js qa-uat-demo",
     "auth:api": "node bin/toolkit.js auth:api",
     "auth:browser": "node bin/toolkit.js auth:browser",
     "mock": "node mock/canvas-mock.js",
