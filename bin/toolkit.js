@@ -22,7 +22,10 @@ const TOOLS = {
   // Planned tools. Each will live in apps/<name>/ and use the shared core.
   "qa-settings": { about: "UI checks of course settings with screenshots" },
   "qa-uat-demo": { about: "sign in as test users and capture a UAT walkthrough" },
-  "atomic-upload": { about: "upload QTI packages into Atomic Assessments" },
+  "atomic-upload": {
+    about: "Upload QTI packages into Atomic Assessments and build assessments from them (Canvas UI)",
+    run: async (a) => (await import("../apps/atomic-upload/run.js")).runAtomicUpload(a),
+  },
   "build-program": { about: "build courses/modules from a spec file (replaces Postman)" },
 };
 
@@ -50,8 +53,9 @@ Tools`);
     console.log(`  ${name.padEnd(16)}${t.run ? "" : "(planned) "}${t.about}`);
   }
   console.log(`
-Example
+Examples
   npm run qa-unit 12345
+  npm run atomic-upload -- jobs.csv --dry-run
 
 Workspace: ${workspaceDir()}
   (set CANVAS_TOOLKIT_HOME to use a different folder)`);

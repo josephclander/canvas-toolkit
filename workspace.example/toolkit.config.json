@@ -7,5 +7,12 @@
   "sso": {
     "provider": "microsoft",
     "mfa": "none"
+  },
+  "atomicUpload": {
+    "toolExternalToolId": null,
+    "importTimeoutSeconds": 300,
+    "saveTimeoutSeconds": 60,
+    "profilesFile": "atomic-upload/assessment-profiles.json",
+    "labels": {}
   }
 }

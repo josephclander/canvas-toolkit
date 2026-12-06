@@ -1,0 +1,35 @@
+{
+  "_help": [
+    "One profile per kind of assessment. Pick one per row with the settings_profile column of the jobs CSV; rows without one use \"default\".",
+    "preset: name of a saved Atomic Assessments preset to load first (Load Presets), or null.",
+    "settings are applied in order after the preset. label is the text on screen.",
+    "section: leave out for the main Settings tab; otherwise the More Options section it is in, such as \"General Settings\" or \"Question Settings\".",
+    "type: checkbox (true/false), number, text, select (the option text) or date (as typed into the field).",
+    "If any setting cannot be found or set, the assessment is not saved.",
+    "These labels come from public help pages and are examples: check them against your screen."
+  ],
+  "profiles": {
+    "default": {
+      "preset": null,
+      "settings": [
+        { "label": "Create gradebook entry", "type": "checkbox", "value": true },
+        { "label": "Points Possible", "type": "number", "value": 10 },
+        { "label": "Number of allowed attempts", "type": "number", "value": 2 },
+        { "label": "Incomplete attempts", "type": "select", "value": "Automatically submit at close date" },
+        { "section": "General Settings", "label": "Score to keep", "type": "select", "value": "Highest" },
+        { "section": "General Settings", "label": "Shuffle items", "type": "checkbox", "value": true },
+        { "section": "General Settings", "label": "Allow student review", "type": "checkbox", "value": true }
+      ]
+    },
+    "timed-exam": {
+      "preset": null,
+      "settings": [
+        { "label": "Create gradebook entry", "type": "checkbox", "value": true },
+        { "label": "Number of allowed attempts", "type": "number", "value": 1 },
+        { "label": "Time limit", "type": "checkbox", "value": true },
+        { "label": "Time Limit", "type": "number", "value": 60 },
+        { "section": "General Settings", "label": "Show remaining time", "type": "checkbox", "value": true }
+      ]
+    }
+  }
+}

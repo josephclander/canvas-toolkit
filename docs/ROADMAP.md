@@ -13,7 +13,8 @@
 
 1. **qa-unit**: done (v0.1.0).
 2. **Bring the drafts onto the core**: `qa-uat-demo` (from qa-screenshot-app)
-   and `atomic-upload` (from canvas-atomic-qti-uploader). Their own sign-in
+   and `atomic-upload` (from canvas-atomic-qti-uploader; ported, awaiting a
+   first run against the real tool). Their own sign-in
    code is replaced by `core/browser`.
 3. **qa-settings**: UI-side settings checks with screenshots.
 4. **build-program**: the Postman replacement (below).

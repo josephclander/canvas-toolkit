@@ -1,0 +1,100 @@
+<!doctype html>
+<!--
+  mock/atomic-mock.html: a made-up stand-in for the Atomic Assessments tool,
+  shaped after its public help pages (menu > Content Manager > More Options >
+  Add Content > format > Select File > Upload File; New Assignment dropdown >
+  New from existing activity; Settings tab with More Options sections). It is
+  NOT a copy of the real product. Served by canvas-mock.js inside the Canvas
+  tool iframe; it reports imports and saves back to the mock so tests can check them.
+-->
+<html><head><meta charset="utf-8"><title>Mock Atomic Assessments</title>
+<style>body{font:14px sans-serif;margin:12px}[hidden]{display:none!important}.sw{display:inline-block;width:30px;height:16px;background:#ccc;border-radius:8px}.sw[aria-checked=true]{background:#2a7}</style>
+</head><body>
+<header>
+  <button aria-label="Menu" onclick="show('mainmenu')">&#9776;</button>
+  <button>New Assignment</button><button aria-label="New assignment options" onclick="show('newmenu')">&#9662;</button>
+</header>
+<div id="mainmenu" role="menu" hidden><div role="menuitem" tabindex="0" onclick="show('cm');hide('mainmenu')">Content Manager</div></div>
+<div id="newmenu" role="menu" hidden><div role="menuitem" tabindex="0" onclick="openPicker()">New from existing activity</div></div>
+
+<section id="cm" hidden>
+  <h2>Content Manager</h2>
+  <button aria-label="More Options" onclick="show('cmmenu')">&#8942;</button>
+  <div id="cmmenu" role="menu" hidden><div role="menuitem" tabindex="0" onclick="show('dlg')">Add Content</div></div>
+</section>
+
+<div id="dlg" role="dialog" aria-label="Add Content" hidden>
+  <label>Format <select id="fmt"><option>CSV</option><option>QTI</option><option>Common Cartridge</option></select></label>
+  <input type="file" id="file" style="display:none">
+  <button onclick="document.getElementById('file').click()">Select File</button>
+  <button onclick="upload()">Upload File</button>
+  <p id="result" role="status"></p>
+</div>
+
+<div id="picker" hidden>
+  <input type="search" id="search" placeholder="Search activities" oninput="filter()">
+  <ul id="acts"></ul>
+</div>
+
+<form id="editor" hidden onsubmit="return false">
+  <label>Assignment Name <input id="aname"></label>
+  <div role="tablist"><button type="button" role="tab" onclick="show('settings')">Settings</button><button type="button" role="tab">Content</button></div>
+  <div id="settings" hidden>
+    <label><input type="checkbox" name="Create gradebook entry"> Create gradebook entry</label>
+    <label>Points Possible <input type="number" name="Points Possible"></label>
+    <label><input type="checkbox" name="Auto submit score to gradebook" checked> Auto submit score to gradebook</label>
+    <label>Number of allowed attempts <input type="number" name="Number of allowed attempts" value="1"></label>
+    <label>Incomplete attempts <select name="Incomplete attempts"><option>Leave unsubmitted</option><option>Automatically submit at close date</option></select></label>
+    <label><input type="checkbox" name="Time limit"> Time limit</label>
+    <label>Time Limit <input type="number" name="Time Limit"></label>
+    <button type="button" onclick="show('more')">More Options</button>
+    <div id="more" hidden>
+      <button type="button" onclick="show('general')">General Settings</button>
+      <div id="general" hidden>
+        <label>Score to keep <select name="Score to keep"><option>Latest</option><option>Highest</option><option>Average</option></select></label>
+        <span class="sw" role="switch" tabindex="0" aria-checked="false" aria-label="Shuffle items" data-name="Shuffle items" onclick="toggle(this)"></span>
+        <label><input type="checkbox" name="Allow student review"> Allow student review</label>
+        <label><input type="checkbox" name="Show remaining time"> Show remaining time</label>
+      </div>
+    </div>
+  </div>
+  <button type="button" onclick="save()">Save</button>
+  <p id="saved" role="status"></p>
+</form>
+
+<script>
+const course = new URLSearchParams(location.search).get("course");
+const show = (id) => (document.getElementById(id).hidden = false);
+const hide = (id) => (document.getElementById(id).hidden = true);
+const toggle = (el) => el.setAttribute("aria-checked", el.getAttribute("aria-checked") === "true" ? "false" : "true");
+let picked = null;
+
+async function upload() {
+  const f = document.getElementById("file").files[0];
+  const fmt = document.getElementById("fmt").value;
+  const out = document.getElementById("result");
+  if (!f) return (out.textContent = "Choose a file first");
+  const r = await fetch(`/mock-atomic/import?course=${course}`, { method: "POST", body: JSON.stringify({ name: f.name, size: f.size, format: fmt }) });
+  const body = await r.json();
+  setTimeout(() => (out.textContent = r.ok ? "Import complete" : `Unknown file format: ${body.error}`), 300);
+}
+async function openPicker() {
+  hide("newmenu");
+  const acts = await (await fetch(`/mock-atomic/activities?course=${course}`)).json();
+  document.getElementById("acts").innerHTML = acts.map((a) => `<li tabindex="0">${a.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</li>`).join("");
+  document.querySelectorAll("#acts li").forEach((li) => (li.onclick = () => { picked = li.textContent; hide("picker"); show("editor"); }));
+  show("picker");
+}
+function filter() {
+  const q = document.getElementById("search").value.toLowerCase();
+  document.querySelectorAll("#acts li").forEach((li) => (li.hidden = !li.textContent.toLowerCase().includes(q)));
+}
+async function save() {
+  const settings = {};
+  document.querySelectorAll("#settings [name]").forEach((el) => (settings[el.name] = el.type === "checkbox" ? el.checked : el.value));
+  document.querySelectorAll("#settings [role=switch]").forEach((el) => (settings[el.dataset.name] = el.getAttribute("aria-checked") === "true"));
+  await fetch(`/mock-atomic/save?course=${course}`, { method: "POST", body: JSON.stringify({ activity: picked, title: document.getElementById("aname").value, settings }) });
+  document.getElementById("saved").textContent = "Assignment saved";
+}
+</script>
+</body></html>
