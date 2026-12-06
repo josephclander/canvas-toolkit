@@ -53,9 +53,11 @@ Set `CANVAS_TOOLKIT_HOME` to keep the workspace somewhere else.
   `<workspace>/.auth/`. Passwords are never stored. Test users can instead sign
   in automatically (`core/browser/sso.js`: Microsoft, Okta, Google, Canvas or
   custom steps).
-- If the work laptop blocks Playwright's browser download, set
-  `"browser": { "channel": "msedge" }` (or `"chrome"`) in
-  `toolkit.config.json` to use the installed browser.
+- UI tools drive the **installed Google Chrome** by default, so Playwright never
+  downloads a browser. Use `"browser": { "channel": "msedge" }` in
+  `toolkit.config.json` for Edge, or `"chromium"` for Playwright's own download.
+- Testing a pull request on a Windows work machine (zip download, no git):
+  see [docs/WORK-SETUP.md](docs/WORK-SETUP.md#8-testing-a-pull-request-at-work).
 
 ## Updating (zip workflow)
 
